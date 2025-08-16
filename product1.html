@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMDB Movies</title>
+    <style>
+        img {
+            width: 200px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="movie-container"></div>
+
+    <script>
+       async function movies() {
+         const url = 'https://imdb-top-100-movies.p.rapidapi.com/';
+         const options = {
+            method: 'GET',
+            headers: {
+                'x-rapidapi-key': '9abaafd7e9msh7a32aa89f7d2d95p19a021jsnd9f2c0fda135',
+                'x-rapidapi-host': 'imdb-top-100-movies.p.rapidapi.com'
+            }
+         };
+
+         try {
+            const response = await fetch(url, options);
+            const result = await response.json();
+            console.log(result);
+
+            const container = document.getElementById("movie-container");
+
+            result.forEach(movie => {
+                const img = document.createElement("img");
+                img.src = movie.image;
+                img.alt = movie.title;
+                container.appendChild(img);
+            });
+
+         } catch (error) {
+            console.error(error);
+         }
+       }
+
+       movies();
+    </script>
+</body>
+</html>
+
+
